@@ -11,14 +11,21 @@
 class Solution {
 public:
     ListNode* reverseList(ListNode* head) {
-        ListNode*temp=head;
-        ListNode*prev=NULL; 
+        if(head == NULL) return NULL;
+        vector<int> arr;
+        ListNode* temp = head;
         while(temp!=NULL){
-            ListNode*front=temp->next;
-            temp->next=prev;
-            prev=temp;
-            temp=front;
+            arr.push_back(temp->val);
+            temp=temp->next;
         }
-        return prev;
+        reverse(arr.begin(),arr.end());
+        ListNode* temp2 = new ListNode(arr[0]);
+        ListNode* nwhead = temp2;
+        for(int i=1;i<arr.size();i++){
+            ListNode* node = new ListNode(arr[i]);
+            temp2->next = node;
+            temp2 = node;
+        }
+        return nwhead;
     }
 };
