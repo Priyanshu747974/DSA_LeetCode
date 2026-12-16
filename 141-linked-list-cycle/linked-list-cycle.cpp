@@ -9,17 +9,17 @@
 class Solution {
 public:
     bool hasCycle(ListNode *head) {
-        map < ListNode* , int> mpp;
-        ListNode*slow=head;
-        ListNode*fast=head;
-        while(fast!=NULL && fast->next!=NULL){
-            fast=fast->next->next;
-            slow=slow->next;
-            if(fast==slow){
-                return true;
+        ListNode* t1 = head;
+        ListNode* t2 = head;
+        bool ans = false;
+        while(t2!=NULL && t2->next != NULL){
+            t1 = t1->next;
+            t2 = t2->next->next;
+            if(t1 == t2){
+                ans = true;
+                break;
             }
         }
-        
-        return false;
+        return ans;
     }
 };
